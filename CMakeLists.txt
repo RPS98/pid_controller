@@ -27,23 +27,16 @@ include_directories(
   ${EIGEN3_INCLUDE_DIRS}
 )
 
-set(SOURCE_HPP_FILES
-  include/${PROJECT_NAME}/pid.hpp
-  include/${PROJECT_NAME}/pid_1d.hpp
-)
-
 # Create library
-add_library(${PROJECT_NAME} SHARED ${SOURCE_HPP_FILES})
-
-# Specify the language for the target as C++
-set_target_properties(${PROJECT_NAME} PROPERTIES LINKER_LANGUAGE CXX)
+add_library(${PROJECT_NAME} INTERFACE)
 
 # Export library headers
 target_include_directories(${PROJECT_NAME}
-  PUBLIC
+  INTERFACE
   $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include/${PROJECT_NAME}>
 )
+target_link_libraries(${PROJECT_NAME} INTERFACE Eigen3::Eigen)
 
 # Tests
 include(CTest)
